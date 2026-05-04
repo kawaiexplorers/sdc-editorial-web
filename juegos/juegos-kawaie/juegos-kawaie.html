@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kawaii Explorers - Niveles</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .seccion-niveles {
+            padding: 40px 20px;
+            max-width: 900px; /* Centramos el contenido para que no se estire demasiado */
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .contenedor-horizontal {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card-horizontal {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid #eee;
+            transition: transform 0.2s;
+            text-decoration: none; /* Para que toda la tarjeta sea clickable */
+            color: inherit;
+        }
+
+        .card-horizontal:hover {
+            transform: scale(1.02);
+            border-color: #4CAF50; /* Color temático para Kawaii */
+        }
+
+        .card-horizontal img {
+            width: 150px; /* Tamaño de la miniatura horizontal */
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-contenido {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex-grow: 1;
+        }
+
+        .card-contenido h2 {
+            margin: 0;
+            color: #2c3e50;
+            font-size: 1.5rem;
+        }
+
+        .card-contenido p {
+            color: #7f8c8d;
+            margin: 10px 0;
+        }
+
+        .indicador-flecha {
+            display: flex;
+            align-items: center;
+            padding-right: 25px;
+            font-size: 1.5rem;
+            color: #bdc3c7;
+        }
+    </style>
+</head>
+<body>
+<nav class="menu-principal">
+        <ul>
+            <li><a href="../../index.html">Inicio</a></li>
+            <li><a href="../../productos/productos.html">Productos</a></li>
+            <li><a href="juegos.html">Juegos</a></li>
+            <li><a href="contacto.html">Contáctanos</a></li>
+        </ul>
+    </nav>
+
+
+    <main class="seccion-niveles">
+        
+        <h1>Colección Kawaii Explorers</h1>
+
+        <div class="contenedor-horizontal">
+            
+            <a href="kawaii-seeds-unidades.html" class="card-horizontal">
+                <img src="tapa-kawaii-seeds.jpg" alt="Kawaii Seeds">
+                <div class="card-contenido">
+                    <h2>Seeds</h2>
+                    <p>Explora los primeros pasos con juegos interactivos diseñados para los más pequeños.</p>
+                </div>
+                <div class="indicador-flecha">❯</div>
+            </a>
+
+            <a href="kawaii-sprouts-unidades.html" class="card-horizontal">
+                <img src="tapa-kawaii-sprouts.jpg" alt="Kawaii Sprouts">
+                <div class="card-contenido">
+                    <h2>Sprouts</h2>
+                    <p>Aumenta el desafío con actividades divertidas para el nivel intermedio.</p>
+                </div>
+                <div class="indicador-flecha">❯</div>
+            </a>
+
+            <a href="kawaii-blooms-unidades.html" class="card-horizontal">
+                <img src="tapa-kawaii-blooms.jpg" alt="Kawaii Blooms">
+                <div class="card-contenido">
+                    <h2>Blooms</h2>
+                    <p>Desarrolla nuevas habilidades con los juegos del nivel Blooms.</p>
+                </div>
+                <div class="indicador-flecha">❯</div>
+            </a>
+
+            <a href="roots/kawaii-roots-unidad1.html" class="card-horizontal">
+                <img src="juegosroots.jpg" alt="Kawaii Roots">
+                <div class="card-contenido">
+                    <h2>Roots</h2>
+                    <p>Consolida el aprendizaje con los retos finales de la colección.</p>
+                </div>
+                <div class="indicador-flecha">❯</div>
+            </a>
+
+        </div>
+    </main>
+
+    </body>
+</html>
