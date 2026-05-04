@@ -93,6 +93,7 @@ h1 { font-size: 2.5rem; margin: 10px 0; }
     color: #333;
     font-weight: bold;
     text-transform: uppercase;
+  font-family: 'Inter', sans-serif; 
 }
 
 /* --- CONTENEDORES GENERALES --- */
