@@ -81,10 +81,12 @@ h1 { font-size: 2.5rem; margin: 10px 0; }
 .menu-principal ul {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
     list-style: none;
 }
 
-.menu-principal ul li { margin: 0 20px; }
+.menu-principal ul li { margin: 0; }
 
 .menu-principal ul li a {
     text-decoration: none;
@@ -118,18 +120,19 @@ h1 { font-size: 2.5rem; margin: 10px 0; }
 
 /* --- ESTILO PARA INDEX (Imágenes Horizontales 500x350) --- */
 .enlace-foto {
- flex: 0 0 450px;
-    width: 450px;
-    height: 800px;
+ flex: 0 0 auto;
+    width: 100%;
+    max-width: 450px;
+    aspect-ratio: 9 / 16;
+    height: auto;
     overflow: hidden;
     border-radius: 8px;
 
 }
 
 .enlace-foto img {
-    flex: 0 0 450px;
-    width: 450px;
-    height: 800px;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
     border-radius: 8px;
     object-fit: contain; /* CAMBIO CLAVE: "contain" asegura que se vea la imagen completa sin recortes */
@@ -143,16 +146,18 @@ h1 { font-size: 2.5rem; margin: 10px 0; }
 
 /* --- ESTILO EXCLUSIVO PARA VIDEOS EN PRODUCTOS (9:16) --- */
 .enlace-video-vertical {
-flex: 0 0 225px;
-    width: 225px;
-    height: 400px;
+flex: 0 0 auto;
+    width: 100%;
+    max-width: 225px;
+    aspect-ratio: 9 / 16;
+    height: auto;
     overflow: hidden;
     border-radius: 8px;
 }
 
 .enlace-video-vertical .video-producto {
-     width: 225px;
-    height: 400px;
+     width: 100%;
+    height: 100%;
     object-fit: contain; /* Asegura que el video se vea completo sin recortes */
     display: block;
 }
@@ -195,7 +200,17 @@ footer {
         height: auto;
     }
     
-    .enlace-video-vertical {
-        height: 600px; /* Altura ajustada para móviles */
+    .enlace-video-vertical { max-width: 320px; }
+}
+
+@media (max-width: 768px) {
+    h1 { font-size: 1.8rem; }
+
+    .menu-principal {
+        padding: 14px 10px;
+    }
+
+    .menu-principal ul li a {
+        font-size: 0.85rem;
     }
 }

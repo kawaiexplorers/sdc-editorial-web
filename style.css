@@ -106,10 +106,12 @@ h2 {
 .menu-principal ul {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
     list-style: none;
 }
 
-.menu-principal ul li { margin: 0 20px; }
+.menu-principal ul li { margin: 0; }
 
 .menu-principal ul li a {
     text-decoration: none;
@@ -157,7 +159,8 @@ h2 {
 
 .enlace-foto {
     flex: 0 0 auto;
-    width: 800px;
+    width: 100%;
+    max-width: 800px;
     height: auto;
     max-height: 450px;
     overflow: hidden;
@@ -233,5 +236,27 @@ footer {
     
     .enlace-video-vertical {
         height: 600px;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 { font-size: 1.5rem; }
+
+    .menu-principal {
+        padding: 14px 10px;
+    }
+
+    .menu-principal ul li a {
+        font-size: 0.85rem;
+    }
+
+    .btn-principal {
+        padding: 12px 22px;
+        font-size: 1rem;
+    }
+
+    .texto-coleccion p {
+        max-width: 100%;
+        text-align: left;
     }
 }
