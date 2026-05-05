@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Magic Words - Lucian Zaz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Fredoka', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        #game-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .floating { animation: float 3s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .bouncing { animation: bounce 2s infinite; }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+        .bubbling { animation: bubble 0.5s ease-in-out alternate infinite; }
+        @keyframes bubble {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); filter: hue-rotate(20deg); }
+        }
+
+        .drag-item {
+            cursor: grab;
+            position: relative;
+            z-index: 50;
+        }
+        .drag-item:active { cursor: grabbing; transform: scale(1.1); }
+        
+        .target-area {
+            position: relative;
+            z-index: 10;
+        }
+
+        .word-bubble {
+            background: rgba(255, 255, 255, 0.9);
+            border: 4px solid #FCD34D;
+            border-radius: 30px;
+            padding: 10px 20px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4B5563;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .hidden { display: none !important; }
+        
+        .win-glow {
+            animation: winGlow 1.5s ease-out forwards;
+        }
+        @keyframes winGlow {
+            0% { filter: drop-shadow(0 0 0 rgba(253, 224, 71, 0)); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 40px rgba(253, 224, 71, 1)); transform: scale(1.1); }
+            100% { filter: drop-shadow(0 0 20px rgba(253, 224, 71, 0.8)); transform: scale(1); }
+        }
+
+        /* Transición de luz mágica para el castillo */
+        #magic-light-transition {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
+            background-color: white;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        // =========================================================================
+        // NOMBRES DE TUS IMÁGENES Y TUS AUDIOS MÁGICOS
+        // =========================================================================
+        const IMAGENES = {
+            fondo: 'fondo-magic-world.png',
+            lucian: 'lucian-merlin.png', 
+            castillo: 'castillo.png',
+            llave: 'llave-diamante-azul.png', 
+            puertaRosa: 'puerta-rosa.png',
+            puertaVerde: 'puerta-verde.png',
+            puertaAzul: 'puerta-azul.png',
+            caldero: 'caldero.png',
+            letreroWin: 'you-win.png',
+            regaloAzul: 'regalo-azul.png',
+            regaloRosa: 'regalo-morado.png', 
+            regaloVerde: 'regalo-verde.png',
+            trofeo: 'trofeo-diamante-rosa.png',
+            cofre: 'cofre-diamante-azul.png',
+            pocima: 'pocima-morada-estrellas.png'
+        };
+
+        const PALABRAS_IMG = {
+            hello: 'hello.png',
+            hi: 'hi.png',
+            goodbye: 'goodbye.png',
+            bye: 'bye.png',
+            please: 'PLEASE.png',
+            sorry: 'sorry.png',
+            thankYou: 'thank-you.png',
+            welcome: 'welcome.png',
+            youreWelcome: 'youre-welcome.png'
+        };
+
+        // --- TUS NUEVOS AUDIOS MÁGICOS ---
+        // (Asegúrate de guardar tus canciones con estos nombres en tu carpeta)
+        const AUDIOS = {
+            musicaFondo: 'musica-fondo.mp3',
+            magiaCastillo: 'magia-castillo.mp3',
+            fanfarria: 'fanfarria.mp3'
+        };
+
+        // --- EFECTOS DE SONIDO BASE ---
+        const bgMusic = new Audio(AUDIOS.musicaFondo);
+        bgMusic.loop = true; // Que suene infinitamente
+        bgMusic.volume = 0.3; // Volumen bajito para que escuchen a Lucian
+
+        const sfxCastillo = new Audio(AUDIOS.magiaCastillo);
+        const sfxFanfarria = new Audio(AUDIOS.fanfarria);
+
+        const sfxWin = new Audio('https://actions.google.com/sounds/v1/crowds/kids_cheering.ogg'); // Aplausos extra
+        const sfxError = new Audio('https://actions.google.com/sounds/v1/water/air_release_underwater.ogg');
+        const sfxMagic = new Audio('https://actions.google.com/sounds/v1/cartoon/cartoon_twang.ogg');
+    </script>
+
+    <div id="game-container">
+        <!-- Pantalla blanca para la transición de luz -->
+        <div id="magic-light-transition"></div>
+
+        <!-- UI Global -->
+        <div id="lucian-container" class="absolute bottom-5 left-5 z-20 w-48 md:w-64">
+            <img id="img-lucian" src="" alt="Lucian Merlín" class="w-full drop-shadow-xl floating">
+            <div id="lucian-dialog" class="absolute bottom-full left-1/2 transform -translate-x-1/4 mb-4 bg-white border-4 border-yellow-400 rounded-2xl p-4 shadow-lg w-72 md:w-96 text-xl md:text-3xl font-bold text-gray-700 hidden">
+                Welcome!
+                <div class="absolute w-4 h-4 bg-white border-b-4 border-r-4 border-yellow-400 transform rotate-45 -bottom-2.5 left-1/4"></div>
+            </div>
+        </div>
+
+        <!-- ESCENA 1: Entrada al Castillo -->
+        <div id="scene-1" class="absolute inset-0 flex flex-col items-center justify-center hidden">
+            <div class="target-area w-[400px] h-[400px] md:w-[700px] md:h-[700px]" id="castillo-target">
+                <img id="img-castillo" src="" alt="Castillo" class="w-full h-full object-contain pointer-events-none">
+            </div>
+            
+            <div id="llave-drag" class="drag-item w-48 h-48 md:w-64 md:h-64 mt-4 animate-bounce">
+                <img id="img-llave" src="" alt="Llave Mágica" class="w-full h-full object-contain drop-shadow-lg pointer-events-none">
+            </div>
+        </div>
+
+        <!-- ESCENA 2: Las Puertas (Juego principal) -->
+        <div id="scene-2" class="absolute inset-0 hidden">
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 w-64 h-80 md:w-[400px] md:h-[500px] target-area" id="puerta-target">
+                <img id="img-puerta" src="" alt="Puerta Mágica" class="w-full h-full object-contain drop-shadow-2xl pointer-events-none">
+            </div>
+
+            <div id="caldero-container" class="absolute bottom-5 right-5 w-48 md:w-72 z-10">
+                <img id="img-caldero" src="" alt="Caldero" class="w-full object-contain drop-shadow-lg pointer-events-none">
+            </div>
+
+            <div id="words-container" class="absolute top-5 w-full flex justify-center gap-4 px-8 flex-wrap z-30 max-h-[50vh] overflow-visible">
+                <!-- Los botones se inyectan por JS -->
+            </div>
+        </div>
+
+        <!-- ESCENA 3: Victoria -->
+        <div id="scene-3" class="absolute inset-0 flex flex-col items-center justify-center bg-black/40 backdrop-blur-sm hidden z-50">
+            <img id="img-letrero-win" src="" alt="You Win" class="w-4/5 max-w-2xl object-contain bouncing mb-8">
+            
+            <div class="flex gap-4 items-end justify-center mb-8">
+                <img id="img-regalo-1" src="" alt="Regalo" class="w-32 md:w-48 object-contain win-glow" style="animation-delay: 0.1s;">
+                <div class="relative">
+                    <img id="img-trofeo" src="" alt="Trofeo" class="w-56 md:w-80 object-contain win-glow z-10 relative">
+                    <img id="img-pocima" src="" alt="Pócima" class="absolute -bottom-4 -right-10 w-24 md:w-36 object-contain win-glow" style="animation-delay: 0.5s;">
+                </div>
+                <img id="img-regalo-2" src="" alt="Regalo" class="w-32 md:w-48 object-contain win-glow" style="animation-delay: 0.3s;">
+            </div>
+
+            <button onclick="startGame()" class="bg-yellow-400 hover:bg-yellow-500 text-yellow-900 font-bold py-6 px-12 rounded-full text-3xl shadow-xl transition transform hover:scale-110 border-4 border-white">
+                Play Again!
+            </button>
+        </div>
+
+        <div id="flash-effect" class="absolute inset-0 bg-white opacity-0 pointer-events-none hidden transition-opacity duration-500 z-50"></div>
+    </div>
+
+    <script>
+        const TODAS_LAS_PALABRAS = [
+            { id: 'hello', text: 'Hello', imgId: 'hello' },
+            { id: 'hi', text: 'Hi', imgId: 'hi' },
+            { id: 'goodbye', text: 'Goodbye', imgId: 'goodbye' },
+            { id: 'bye', text: 'Bye', imgId: 'bye' },
+            { id: 'please', text: 'Please', imgId: 'please' },
+            { id: 'thankYou', text: 'Thank You', imgId: 'thankYou' },
+            { id: 'sorry', text: 'Sorry', imgId: 'sorry' },
+            { id: 'welcome', text: 'Welcome', imgId: 'welcome' },
+            { id: 'youreWelcome', text: 'You\'re Welcome', imgId: 'youreWelcome' }
+        ];
+
+        const LEVELS = [
+            {
+                id: 'greetings',
+                doorImg: IMAGENES.puertaRosa,
+                instruction: "Hi! Drag all the GREETINGS to open the door.",
+                correctWords: ['hello', 'hi']
+            },
+            {
+                id: 'farewells',
+                doorImg: IMAGENES.puertaVerde,
+                instruction: "It's time to go! Drag all the FAREWELLS to open the door.",
+                correctWords: ['goodbye', 'bye']
+            },
+            {
+                id: 'magicwords',
+                doorImg: IMAGENES.puertaAzul,
+                instruction: "Drag all the MAGIC WORDS (Good Manners) to open the door.",
+                correctWords: ['please', 'thankYou', 'sorry', 'welcome', 'youreWelcome']
+            }
+        ];
+
+        let currentLevel = 0;
+        let draggedItem = null;
+        let wordsFoundInLevel = 0;
+        let isMusicPlaying = false;
+
+        window.onload = () => {
+            loadImages();
+            setupScene1();
+        };
+
+        function loadImages() {
+            document.getElementById('game-container').style.backgroundImage = `url('${IMAGENES.fondo}')`;
+            
+            const assignSrc = (id, src) => {
+                const img = document.getElementById(id);
+                if (src && src.trim() !== '') {
+                    img.src = src;
+                    img.classList.remove('hidden');
+                } else {
+                    img.style.backgroundColor = '#ccc';
+                    img.style.border = '2px dashed #999';
+                }
+            };
+
+            assignSrc('img-lucian', IMAGENES.lucian);
+            assignSrc('img-castillo', IMAGENES.castillo);
+            assignSrc('img-llave', IMAGENES.llave);
+            assignSrc('img-caldero', IMAGENES.caldero);
+            assignSrc('img-letrero-win', IMAGENES.letreroWin);
+            assignSrc('img-regalo-1', IMAGENES.regaloAzul);
+            assignSrc('img-regalo-2', IMAGENES.regaloVerde);
+            assignSrc('img-trofeo', IMAGENES.trofeo);
+            assignSrc('img-pocima', IMAGENES.pocima);
+        }
+
+        if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+
+        // --- SISTEMA INTELIGENTE DE VOZ (NO SE CORTA) ---
+        function speakEnglishAndThen(text, onFinishCallback) {
+            if (!window.speechSynthesis) {
+                if(onFinishCallback) setTimeout(onFinishCallback, 2000);
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            
+            const voices = window.speechSynthesis.getVoices();
+            const bestVoice = voices.find(v => v.name.includes('Google US English') || v.name.includes('Samantha') || v.name.includes('Victoria')) || voices.find(v => v.lang.includes('en-US') && v.name.includes('Female'));
+            
+            if (bestVoice) utterance.voice = bestVoice;
+            utterance.pitch = 1.2; 
+            utterance.rate = 0.9;
+
+            // Si hay una instrucción para después de hablar, el juego ESPERA a que termine la voz.
+            if (onFinishCallback) {
+                let callbackFired = false;
+                utterance.onend = () => {
+                    if (!callbackFired) { callbackFired = true; onFinishCallback(); }
+                };
+                // Respaldo por si el navegador falla y no avisa que terminó
+                setTimeout(() => {
+                    if (!callbackFired) { callbackFired = true; onFinishCallback(); }
+                }, 4000); 
+            }
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Función normal para cuando solo habla y no hay que cambiar de nivel
+        function speakEnglish(text) {
+            speakEnglishAndThen(text, null);
+        }
+
+        function showDialog(text) {
+            const dialog = document.getElementById('lucian-dialog');
+            dialog.innerText = text;
+            dialog.classList.remove('hidden');
+            dialog.innerHTML += '<div class="absolute w-4 h-4 bg-white border-b-4 border-r-4 border-yellow-400 transform rotate-45 -bottom-2.5 left-1/4"></div>';
+        }
+
+        function hideAllScenes() {
+            document.getElementById('scene-1').classList.add('hidden');
+            document.getElementById('scene-2').classList.add('hidden');
+            document.getElementById('scene-3').classList.add('hidden');
+        }
+
+        // --- ESCENA 1 ---
+        function setupScene1() {
+            hideAllScenes();
+            document.getElementById('scene-1').classList.remove('hidden');
+            
+            showDialog("Welcome! Drag the Magic Key to the castle to enter.");
+            speakEnglish("Welcome! Drag the Magic Key to the castle to enter.");
+
+            const llave = document.getElementById('llave-drag');
+            const castillo = document.getElementById('castillo-target');
+            
+            llave.style.transform = `translate(0px, 0px)`;
+            
+            setupDragAndDrop(llave, castillo, () => {
+                // LUZ MÁGICA Y TRANSICIÓN
+                sfxCastillo.play().catch(e=>console.log("No hay audio de castillo"));
+                const light = document.getElementById('magic-light-transition');
+                light.style.opacity = '1'; // Enciende la luz blanca brillante
+                
+                setTimeout(() => {
+                    startGame(); // Cambia la escena detrás de la luz
+                    light.style.opacity = '0'; // Apaga la luz suavemente
+                }, 1000);
+            });
+        }
+
+        // --- ESCENA 2 ---
+        function startGame() {
+            currentLevel = 0;
+            hideAllScenes();
+            document.getElementById('scene-2').classList.remove('hidden');
+            loadLevel();
+        }
+
+        function loadLevel() {
+            if (currentLevel >= LEVELS.length) {
+                showVictory();
+                return;
+            }
+
+            wordsFoundInLevel = 0;
+            const levelData = LEVELS[currentLevel];
+            
+            const imgPuerta = document.getElementById('img-puerta');
+            imgPuerta.src = levelData.doorImg;
+            imgPuerta.classList.add('win-glow'); 
+            setTimeout(() => imgPuerta.classList.remove('win-glow'), 1500);
+
+            showDialog(levelData.instruction);
+            speakEnglish(levelData.instruction);
+
+            const wordsContainer = document.getElementById('words-container');
+            wordsContainer.innerHTML = '';
+            
+            const shuffledWords = [...TODAS_LAS_PALABRAS].sort(() => Math.random() - 0.5);
+
+            shuffledWords.forEach(word => {
+                const wordEl = document.createElement('div');
+                wordEl.className = 'drag-item floating word-bubble';
+                wordEl.dataset.id = word.id;
+                wordEl.dataset.text = word.text;
+                
+                const imgName = PALABRAS_IMG[word.imgId];
+                if (imgName && imgName.trim() !== '') {
+                    wordEl.innerHTML = `<img src="${imgName}" alt="${word.text}" class="h-28 md:h-40 object-contain pointer-events-none drop-shadow-md">`;
+                    wordEl.style.background = 'transparent';
+                    wordEl.style.border = 'none';
+                    wordEl.style.boxShadow = 'none';
+                    wordEl.style.padding = '0';
+                } else {
+                    wordEl.innerText = word.text;
+                }
+
+                wordsContainer.appendChild(wordEl);
+                setupDragAndDrop(wordEl, document.getElementById('puerta-target'), () => handleWordDrop(wordEl, levelData.correctWords));
+            });
+        }
+
+        function handleWordDrop(wordEl, correctWordsArray) {
+            const wordId = wordEl.dataset.id;
+            
+            if (correctWordsArray.includes(wordId)) {
+                sfxMagic.cloneNode().play().catch(e=>console.log(e)); 
+                wordEl.style.display = 'none';
+                wordsFoundInLevel++;
+                
+                if (wordsFoundInLevel === correctWordsArray.length) {
+                    flashScreen();
+                    showDialog("Excellent! The door is opening!");
+                    
+                    // --- MAGIA APLICADA: ESPERA A QUE LUCIAN TERMINE DE HABLAR ---
+                    speakEnglishAndThen("Excellent! The door is opening!", () => {
+                        const imgPuerta = document.getElementById('img-puerta');
+                        imgPuerta.style.transform = 'scale(1.1) opacity(0)';
+                        imgPuerta.style.transition = 'all 0.5s ease';
+                        
+                        setTimeout(() => {
+                            imgPuerta.style.transform = '';
+                            currentLevel++;
+                            loadLevel();
+                        }, 500);
+                    });
+
+                } else {
+                    showDialog("Great! Keep finding the others.");
+                    speakEnglish("Great! Keep finding the others.");
+                }
+
+            } else {
+                sfxError.cloneNode().play().catch(e=>console.log(e)); 
+                showDialog("Oops! That's not it. It turned into bubbles!");
+                speakEnglish("Oops! That's not it. It turned into bubbles!");
+                
+                const caldero = document.getElementById('caldero-container');
+                const calderoRect = caldero.getBoundingClientRect();
+                const wordRect = wordEl.getBoundingClientRect();
+                
+                const moveX = (calderoRect.left + calderoRect.width/2) - (wordRect.left + wordRect.width/2);
+                const moveY = (calderoRect.top + calderoRect.height/2) - (wordRect.top + wordRect.height/2);
+                
+                let currentTranslate = wordEl.style.transform || 'translate(0px, 0px)';
+                
+                wordEl.style.transition = 'all 0.5s ease-in';
+                wordEl.style.transform = currentTranslate + ` translate(${moveX}px, ${moveY}px) scale(0.1) rotate(180deg)`;
+                wordEl.style.opacity = '0';
+                
+                document.getElementById('img-caldero').classList.add('bubbling');
+                
+                setTimeout(() => {
+                    wordEl.remove(); 
+                    document.getElementById('img-caldero').classList.remove('bubbling');
+                    setTimeout(() => {
+                        showDialog(LEVELS[currentLevel].instruction);
+                    }, 1500);
+                }, 600);
+            }
+        }
+
+        function showVictory() {
+            hideAllScenes();
+            const scene3 = document.getElementById('scene-3');
+            scene3.classList.remove('hidden');
+            
+            // Pausa la música de fondo y pone la fanfarria de victoria
+            bgMusic.pause();
+            sfxFanfarria.play().catch(e=>console.log("No hay fanfarria"));
+            sfxWin.play().catch(e=>console.log(e));
+            
+            showDialog("You did it! You are magic now.");
+            speakEnglish("You did it! You are magic now.");
+        }
+
+        function flashScreen() {
+            const flash = document.getElementById('flash-effect');
+            flash.classList.remove('hidden');
+            flash.style.opacity = '0.8';
+            setTimeout(() => {
+                flash.style.opacity = '0';
+                setTimeout(() => flash.classList.add('hidden'), 500);
+            }, 100);
+        }
+
+        function setupDragAndDrop(draggableElement, targetElement, onSuccess) {
+            let currentX = 0, currentY = 0, initialX = 0, initialY = 0, xOffset = 0, yOffset = 0;
+
+            draggableElement.onmousedown = dragStart;
+            draggableElement.ontouchstart = dragStart;
+
+            function dragStart(e) {
+                if (e.cancelable) e.preventDefault();
+                
+                // Iniciar música de fondo en el primer clic (si no ha empezado)
+                if (!isMusicPlaying) {
+                    bgMusic.play().catch(e => console.log("Esperando interacción para música"));
+                    isMusicPlaying = true;
+                }
+
+                draggedItem = draggableElement;
+                draggedItem.classList.remove('floating', 'animate-bounce');
+
+                if (draggedItem.dataset.text) {
+                    speakEnglish(draggedItem.dataset.text);
+                }
+
+                const clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+                const clientY = e.type.includes('mouse') ? e.clientY : e.touches[0].clientY;
+
+                initialX = clientX - xOffset;
+                initialY = clientY - yOffset;
+
+                document.onmouseup = dragEnd;
+                document.onmousemove = dragAction;
+                document.ontouchend = dragEnd;
+                document.ontouchmove = dragAction;
+            }
+
+            function dragAction(e) {
+                if (!draggedItem) return;
+                if (e.cancelable) e.preventDefault();
+
+                const clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+                const clientY = e.type.includes('mouse') ? e.clientY : e.touches[0].clientY;
+
+                currentX = clientX - initialX;
+                currentY = clientY - initialY;
+                xOffset = currentX;
+                yOffset = currentY;
+
+                draggedItem.style.transform = `translate(${currentX}px, ${currentY}px) scale(1.1)`;
+            }
+
+            function dragEnd(e) {
+                if (!draggedItem) return;
+                
+                document.onmouseup = null;
+                document.onmousemove = null;
+                document.ontouchend = null;
+                document.ontouchmove = null;
+
+                draggedItem.style.transform = `translate(${currentX}px, ${currentY}px) scale(1)`;
+                checkCollision();
+            }
+
+            function checkCollision() {
+                const dragRect = draggedItem.getBoundingClientRect();
+                const targetRect = targetElement.getBoundingClientRect();
+
+                const dragCenterX = dragRect.left + dragRect.width / 2;
+                const dragCenterY = dragRect.top + dragRect.height / 2;
+
+                if (dragCenterX >= targetRect.left && dragCenterX <= targetRect.right &&
+                    dragCenterY >= targetRect.top && dragCenterY <= targetRect.bottom) {
+                    
+                    xOffset = 0; yOffset = 0;
+                    onSuccess();
+                    
+                } else {
+                    draggedItem.classList.add('floating');
+                }
+                draggedItem = null;
+            }
+        }
+    </script>
+</body>
+</html>
