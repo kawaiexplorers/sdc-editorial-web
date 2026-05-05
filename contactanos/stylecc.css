@@ -109,10 +109,12 @@ h1 { font-size: 2.5rem; margin: 10px 0; }
 .menu-principal ul {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
     list-style: none;
 }
 
-.menu-principal ul li { margin: 0 20px; }
+.menu-principal ul li { margin: 0; }
 
 .menu-principal ul li a {
     text-decoration: none;
@@ -125,7 +127,7 @@ font-family: 'Inter', sans-serif;
 /* --- CONTENEDORES GENERALES --- */
 .coleccion-presentacion {
     padding: 60px 20px;
-    max-width: 1g200px;
+    max-width: 1200px;
     margin: auto;
     border-bottom: 1px solid #eee;
 }
@@ -191,8 +193,9 @@ flex: 0 0 225px;
     .enlace-video-vertical {
         flex: 0 0 auto;
         width: 100%;
-        max-width: 450px; /* Tamaño reducido para móviles */
-        height: 800px;    /* Mantiene 9:16 en móvil */
+        max-width: 360px;
+        height: auto;
+        aspect-ratio: 9 / 16;
         margin: 0 auto;
     }
 }
@@ -225,6 +228,16 @@ footer {
     }
     
     .enlace-video-vertical {
-        height: 600px; /* Altura ajustada para móviles */
+        max-width: 320px;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-principal {
+        padding: 14px 10px;
+    }
+
+    .menu-principal ul li a {
+        font-size: 0.85rem;
     }
 }

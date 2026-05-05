@@ -201,8 +201,9 @@ h2 {
     .enlace-video-vertical {
         flex: 0 0 auto;
         width: 100%;
-        max-width: 450px;
-        height: 800px;
+        max-width: 360px;
+        height: auto;
+        aspect-ratio: 9 / 16;
         margin: 0 auto;
     }
 }
@@ -234,8 +235,16 @@ footer {
         height: auto;
     }
     
-    .enlace-video-vertical {
-        height: 600px;
+    .enlace-video-vertical { max-width: 320px; }
+}
+
+@media (max-width: 768px) {
+    .menu-principal {
+        padding: 14px 10px;
+    }
+
+    .menu-principal ul li a {
+        font-size: 0.85rem;
     }
 }
 
