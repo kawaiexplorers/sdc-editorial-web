@@ -96,6 +96,7 @@ h1 { font-size: 2.5rem; margin: 10px 0; }
     border-radius: 5px;
 }
 
+
 /* --- MENÚ --- */
 .menu-principal {
     background: #ffffff;
@@ -109,16 +110,19 @@ h1 { font-size: 2.5rem; margin: 10px 0; }
 .menu-principal ul {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
     list-style: none;
 }
 
-.menu-principal ul li { margin: 0 20px; }
+.menu-principal ul li { margin: 0; }
 
 .menu-principal ul li a {
     text-decoration: none;
     color: #333;
     font-weight: bold;
     text-transform: uppercase;
+  font-family: 'Inter', sans-serif; 
 }
 
 /* --- CONTENEDORES GENERALES --- */
@@ -226,4 +230,12 @@ footer {
     .enlace-video-vertical {
         height: 600px; /* Altura ajustada para móviles */
     }
+}
+
+.card-horizontal img {
+    width: 150px;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    border-right: 1px solid #e5e7eb;
 }

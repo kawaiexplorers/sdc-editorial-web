@@ -1,0 +1,316 @@
+
+
+/* --- RESETEO Y TIPOGRAFÍA --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* --- REGISTRO DE FUENTES --- */
+
+/* Fredoka One */
+@font-face {
+    font-family: 'FredokaOne';
+    src: url('FredokaOne-Regular.ttf') format('truetype');
+}
+
+/* Chau Philomene One */
+@font-face {
+    font-family: 'ChauPhilomene';
+    src: url('ChauPhilomeneOne-Regular.ttf') format('truetype');
+}
+
+/* --- APLICACIÓN DE FUENTES --- */
+
+/* Para el cuerpo general (párrafos, botones, etc.) puedes elegir una */
+body {
+    font-family: 'ChauPhilomene', sans-serif;
+}
+
+/* Títulos principales (Como "Juegos Interactivos") */
+h1 {
+    font-family: 'FredokaOne', sans-serif;
+    text-transform: uppercase; /* Opcional: para que resalten más */
+}
+
+/* Títulos secundarios (Nombres de libros como "Seeds", "Friends") */
+h2 {
+    font-family: 'ChauPhilomene', sans-serif;
+}
+
+/* Ajuste para los números de las unidades de Kawaii */
+.numero-unidad {
+    font-family: 'FredokaOne', sans-serif;
+}
+
+/* --- SECCIÓN ESTRELLA (VIDEO DE PORTADA) --- */
+.libro-estrella {
+    position: relative;
+    height: 100vh; /* Altura al 50% de la pantalla */
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+}
+
+.video-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+}
+
+.contenido-estrella {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+    padding: 20px;
+}
+
+.novedad {
+    color: #e74c3c;
+    font-weight: bold;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+h1 { font-size: 2.5rem; margin: 10px 0; }
+
+.btn-principal {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-top: 20px;
+    border-radius: 5px;
+}
+
+
+/* --- MENÚ --- */
+.menu-principal {
+    background: #ffffff;
+    border-bottom: 1px solid #ddd;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.menu-principal ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    list-style: none;
+}
+
+.menu-principal ul li { margin: 0; }
+
+.menu-principal ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    text-transform: uppercase;
+  font-family: 'Inter', sans-serif; 
+}
+
+/* --- CONTENEDORES GENERALES --- */
+.coleccion-presentacion {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: auto;
+    border-bottom: 1px solid #eee;
+}
+
+.contenedor-coleccion {
+    display: flex;
+    align-items: center; /* Centra el texto verticalmente con la imagen/video */
+    gap: 40px;
+}
+
+.texto-coleccion {
+    flex: 1;
+}
+
+.texto-coleccion h2, .texto-coleccion h3 { 
+    font-size: 2rem; 
+    margin-bottom: 15px; 
+}
+
+/* --- ESTILO PARA INDEX (Imágenes Horizontales 500x350) --- */
+.enlace-foto {
+ flex: 0 0 225px;
+    width: 225px;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 8px;
+
+}
+
+.enlace-foto img {
+    flex: 0 0 225px;
+    width: 225px;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 8px;
+    object-fit: contain; /* CAMBIO CLAVE: "contain" asegura que se vea la imagen completa sin recortes */
+    display: block;
+    transition: transform 0.3s;
+}
+
+.enlace-foto img:hover {
+    transform: scale(1.02);
+}
+
+/* --- ESTILO EXCLUSIVO PARA VIDEOS EN PRODUCTOS (9:16) --- */
+.enlace-video-vertical {
+flex: 0 0 225px;
+    width: 225px;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.enlace-video-vertical .video-producto {
+     width: 225px;
+    height: 400px;
+    object-fit: contain; /* Asegura que el video se vea completo sin recortes */
+    display: block;
+}
+
+/* Ajuste para pantallas más pequeñas */
+@media (max-width: 1100px) {
+    .enlace-video-vertical {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 450px; /* Tamaño reducido para móviles */
+        height: 800px;    /* Mantiene 9:16 en móvil */
+        margin: 0 auto;
+    }
+}
+
+.enlace-video-vertical .video-producto:hover {
+    transform: scale(1.02);
+}
+
+/* --- FOOTER --- */
+footer {
+    text-align: center;
+    padding: 40px;
+    background: #2c3e50;
+    color: white;
+    margin-top: 40px;
+}
+
+/* --- RESPONSIVO (Móviles y Tablets) --- */
+@media (max-width: 1100px) {
+    .contenedor-coleccion {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .enlace-foto, .enlace-video-vertical {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 500px; /* En móvil limitamos el ancho para que no sea gigante */
+        height: auto;
+    }
+    
+    .enlace-video-vertical {
+        height: 600px; /* Altura ajustada para móviles */
+    }
+}
+
+.unidad-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    border: 3px solid #f0f0f0;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.imagen-unidad {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    display: block;
+}
+
+.unidad-card-imagen {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    min-height: 220px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    color: white;
+}
+
+.imagen-unidad-fondo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.unidad-card-imagen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.35),
+        rgba(0,0,0,0.05),
+        rgba(0,0,0,0.35)
+    );
+    z-index: 2;
+}
+
+.contenido-unidad {
+    position: absolute;
+    top: 14px;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    text-align: center;
+}
+
+.unidad-card-imagen .numero-unidad {
+    color: #ffffff;
+    font-size: 2.7rem;
+    margin-bottom: 0;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.7);
+}
+
+.unidad-card-imagen .texto-unidad {
+    color: #ffffff;
+    font-size: 1rem;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.7);
+}
+
+.unidad-card-imagen .btn-play {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    margin-top: 0;
+}

@@ -20,20 +20,30 @@
             margin-top: 30px;
         }
 
-        .card-coleccion {
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            width: min(300px, 100%); /* Evita desbordes en pantallas pequeñas */
-            overflow: hidden;
-            transition: transform 0.3s ease;
-            border: 2px solid #f0f0f0;
-        }
+   .card-coleccion {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: min(300px, 100%);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    border: 2px solid #f0f0f0;
+
+    /* Esto hace que toda la tarjeta funcione como enlace */
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
 
         .card-coleccion:hover {
             transform: translateY(-10px);
             border-color: #e91e63; /* Un color vibrante para el efecto hover */
         }
+.card-coleccion:focus-visible {
+    outline: 3px solid #e91e63;
+    outline-offset: 4px;
+}
 
         .card-coleccion img {
             width: 100%;
@@ -88,7 +98,7 @@
             <li><a href="../index.html">Inicio</a></li>
             <li><a href="../productos/productos.html">Productos</a></li>
             <li><a href="juegos.html">Juegos</a></li>
-            <li><a href="#">Videos</a></li>
+        <li><a href="../videos/videos.html">Videos</a></li>
             <li><a href="../contactanos/contacto.html">Contáctanos</a></li>
         </ul>
     </nav>
@@ -105,35 +115,33 @@
         <h1>Juegos Interactivos</h1>
         <p>Selecciona tu colección para empezar a jugar</p>
 
-        <div class="contenedor-cards">
+       <div class="contenedor-cards">
 
-            <div class="card-coleccion">
-                <img src="pcke.jpg" alt="Kawaii Explorers">
-                <div class="card-info">
-<h2>Kawai Explorers</h2>
-                   <a href="juegos-kawaie/juegos-kawaie.html" class="boton-jugar">Entrar</a>
-                </div>
-            </div>
-
-           <div class="card-coleccion">
-                <img src="pccfbk.jpg" alt="Friends">
-                <div class="card-info">
-                    <h2>Friends Bilingual Kids</h2>
-<a href="juegos-fbk.html" class="boton-jugar">Entrar</a>
-                </div>
-            </div>
-
-            <div class="card-coleccion">
-                <img src="pcclick.jpg" alt="Kids">
-                <div class="card-info">
-                    <h2>Click</h2>
-                    <a href="juegos-click.html" class="boton-jugar">Entrar</a>
-                </div>
-            </div>
-
-
-
+    <a href="juegos-kawaie/juegos-kawaie.html" class="card-coleccion">
+        <img src="pcke.jpg" alt="Kawaii Explorers">
+        <div class="card-info">
+            <h2>Kawai Explorers</h2>
+            <span class="boton-jugar">Entrar</span>
         </div>
+    </a>
+
+    <a href="juegos-fbk.html" class="card-coleccion">
+        <img src="pccfbk.jpg" alt="Friends Bilingual Kids">
+        <div class="card-info">
+            <h2>Friends Bilingual Kids</h2>
+            <span class="boton-jugar">Entrar</span>
+        </div>
+    </a>
+
+    <a href="juegos-click.html" class="card-coleccion">
+        <img src="pcclick.jpg" alt="Click">
+        <div class="card-info">
+            <h2>Click</h2>
+            <span class="boton-jugar">Entrar</span>
+        </div>
+    </a>
+
+</div>
     </main>
 
     </body>

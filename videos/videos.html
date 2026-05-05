@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juegos Interactivos - SDC Editorial</title>
+    <link rel="stylesheet" href="stylept.css">
+    <style>
+        /* Estilos específicos para las tarjetas de juegos */
+        .seccion-juegos {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .contenedor-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+   .card-coleccion {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: min(300px, 100%);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    border: 2px solid #f0f0f0;
+
+    /* Esto hace que toda la tarjeta funcione como enlace */
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+        .card-coleccion:hover {
+            transform: translateY(-10px);
+            border-color: #e91e63; /* Un color vibrante para el efecto hover */
+        }
+.card-coleccion:focus-visible {
+    outline: 3px solid #e91e63;
+    outline-offset: 4px;
+}
+
+        .card-coleccion img {
+            width: 100%;
+            aspect-ratio: 3 / 5;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 20px;
+        }
+
+        .card-info h2 {
+            margin: 0 0 15px 0;
+            font-size: 1.4rem;
+            color: #333;
+        }
+
+        .boton-jugar {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: #e91e63;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .boton-jugar:hover {
+            background-color: #c2185b;
+        }
+
+        @media (max-width: 768px) {
+            .seccion-juegos {
+                padding: 28px 14px;
+            }
+
+            .card-info {
+                padding: 16px;
+            }
+
+            .card-info h2 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<nav class="menu-principal">
+        <ul>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../productos/productos.html">Productos</a></li>
+            <li><a href="../juegos/juegos.html">Juegos</a></li>
+        <li><a href="../videos/videos.html">Videos</a></li>
+            <li><a href="../contactanos/contacto.html">Contáctanos</a></li>
+        </ul>
+    </nav>
+
+
+
+
+    <header>
+        <nav>
+            </nav>
+    </header>
+
+    <main class="seccion-juegos">
+        <h1>VIDEOS</h1>
+        <p>Selecciona tu colección</p>
+
+       <div class="contenedor-cards">
+
+    <a href="videos-kawaie/videos-kawaie.html" class="card-coleccion">
+        <img src="pcke.jpg" alt="Kawaii Explorers">
+        <div class="card-info">
+            <h2>Kawai Explorers</h2>
+            <span class="boton-jugar">Entrar</span>
+        </div>
+    </a>
+
+    <a href="videos-fbk.html" class="card-coleccion">
+        <img src="pccfbk.jpg" alt="Friends Bilingual Kids">
+        <div class="card-ingfo">
+            <h2>Friends Bilingual Kids</h2>
+            <span class="boton-jugar">Entrar</span>
+        </div>
+    </a>
+
+    <a href="videos-click.html" class="card-coleccion">
+        <img src="pcclick.jpg" alt="Click">
+        <div class="card-info">
+            <h2>Click</h2>
+            <span class="boton-jugar">Entrar</span>
+        </div>
+    </a>
+
+</div>
+    </main>
+
+    </body>
+</html>
