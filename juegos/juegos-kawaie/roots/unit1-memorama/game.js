@@ -30,6 +30,7 @@ class MemoramaScene extends Phaser.Scene {
     this.secondCard = null;
     this.lockBoard = false;
     this.cards = [];
+    this.resizeDebounce = null;
   }
 
   create() {
@@ -40,6 +41,21 @@ class MemoramaScene extends Phaser.Scene {
     this.createBackground();
     this.createTitle();
     this.createCards();
+    this.setupResizeHandling();
+  }
+
+  setupResizeHandling() {
+    this.scale.on("resize", () => {
+      if (this.resizeDebounce) this.resizeDebounce.remove(false);
+      this.resizeDebounce = this.time.delayedCall(140, () => {
+        this.scene.restart();
+      });
+    });
+
+    this.events.once("shutdown", () => {
+      this.scale.off("resize");
+      if (this.resizeDebounce) this.resizeDebounce.remove(false);
+    });
   }
 
   createBackground() {
@@ -59,14 +75,16 @@ class MemoramaScene extends Phaser.Scene {
 
   createTitle() {
     const width = this.scale.width;
+    const titleSize = Phaser.Math.Clamp(Math.round(width * 0.038), 20, 34);
+    const strokeSize = Phaser.Math.Clamp(Math.round(titleSize * 0.16), 3, 6);
 
     this.add.text(width / 2, 34, "Match the Magic Words!", {
       fontFamily: "Trebuchet MS, Arial",
-      fontSize: "30px",
+      fontSize: `${titleSize}px`,
       fontStyle: "bold",
       color: "#5d3c86",
       stroke: "#ffffff",
-      strokeThickness: 5
+      strokeThickness: strokeSize
     }).setOrigin(0.5);
   }
 
@@ -81,12 +99,13 @@ class MemoramaScene extends Phaser.Scene {
 
     const cols = 4;
     const rows = 4;
-    const boardTop = 86;
-    const boardWidth = width * 0.88;
-    const boardHeight = height - boardTop - 28;
-    const gap = width < 700 ? 10 : 16;
-    const cardW = Math.min((boardWidth - gap * (cols - 1)) / cols, 170);
-    const cardH = Math.min((boardHeight - gap * (rows - 1)) / rows, 96);
+    const isSmall = width < 700;
+    const boardTop = isSmall ? 72 : 86;
+    const boardWidth = width * (isSmall ? 0.92 : 0.88);
+    const boardHeight = height - boardTop - (isSmall ? 18 : 28);
+    const gap = isSmall ? 9 : 14;
+    const cardW = Math.min((boardWidth - gap * (cols - 1)) / cols, isSmall ? 160 : 178);
+    const cardH = Math.min((boardHeight - gap * (rows - 1)) / rows, isSmall ? 102 : 106);
     const startX = width / 2 - ((cardW * cols + gap * (cols - 1)) / 2) + cardW / 2;
     const startY = boardTop + cardH / 2;
 
@@ -121,7 +140,7 @@ class MemoramaScene extends Phaser.Scene {
 
     const question = this.add.text(0, 20, "?", {
       fontFamily: "Trebuchet MS, Arial",
-      fontSize: `${Math.max(28, Math.floor(h * 0.42))}px`,
+      fontSize: `${Phaser.Math.Clamp(Math.floor(h * 0.38), 26, 40)}px`,
       fontStyle: "bold",
       color: "#ffffff",
       stroke: "#a46cc2",
@@ -130,11 +149,12 @@ class MemoramaScene extends Phaser.Scene {
 
     const wordText = this.add.text(0, 0, word, {
       fontFamily: "Trebuchet MS, Arial",
-      fontSize: `${Math.max(18, Math.floor(w * 0.13))}px`,
+      fontSize: `${Phaser.Math.Clamp(Math.floor(w * 0.125), 16, 24)}px`,
       fontStyle: "bold",
       color: "#5d3c86",
       align: "center",
-      wordWrap: { width: w - 16 }
+      lineSpacing: 4,
+      wordWrap: { width: w - 22, useAdvancedWrap: true }
     }).setOrigin(0.5).setVisible(false);
 
     container.add([shadow, front, back, star, question, wordText]);
@@ -244,6 +264,9 @@ class MemoramaScene extends Phaser.Scene {
       });
 
       card.front.setStrokeStyle(5, 0x8be7a9);
+      card.front.setFillStyle(0xf8fffb);
+      card.wordText.setColor("#3d2b52");
+      card.wordText.setStroke("#ffffff", 2);
     });
 
     pairsFound++;
@@ -264,30 +287,35 @@ class MemoramaScene extends Phaser.Scene {
   showWinMessage() {
     const width = this.scale.width;
     const height = this.scale.height;
+    const panelWidth = Math.min(560, width * 0.86);
+    const panelHeight = Math.min(230, height * 0.5);
+    const titleSize = Phaser.Math.Clamp(Math.round(width * 0.062), 34, 54);
+    const textSize = Phaser.Math.Clamp(Math.round(width * 0.028), 18, 24);
+    const buttonSize = Phaser.Math.Clamp(Math.round(width * 0.028), 18, 24);
 
     this.add.rectangle(width / 2, height / 2, width, height, 0x000000, 0.35);
-    this.add.rectangle(width / 2, height / 2, Math.min(560, width * 0.82), 230, 0xffffff, 0.96)
+    this.add.rectangle(width / 2, height / 2, panelWidth, panelHeight, 0xffffff, 0.96)
       .setStrokeStyle(5, 0xffc7df);
 
-    this.add.text(width / 2, height / 2 - 52, "You Win!", {
+    this.add.text(width / 2, height / 2 - panelHeight * 0.24, "You Win!", {
       fontFamily: "Trebuchet MS, Arial",
-      fontSize: "54px",
+      fontSize: `${titleSize}px`,
       fontStyle: "bold",
       color: "#e94f97",
       stroke: "#ffffff",
       strokeThickness: 6
     }).setOrigin(0.5);
 
-    this.add.text(width / 2, height / 2 + 12, `Great job! Moves: ${moves}`, {
+    this.add.text(width / 2, height / 2 + 2, `Great job! Moves: ${moves}`, {
       fontFamily: "Trebuchet MS, Arial",
-      fontSize: "24px",
+      fontSize: `${textSize}px`,
       fontStyle: "bold",
       color: "#5d3c86"
     }).setOrigin(0.5);
 
-    const button = this.add.text(width / 2, height / 2 + 76, "Play Again", {
+    const button = this.add.text(width / 2, height / 2 + panelHeight * 0.3, "Play Again", {
       fontFamily: "Trebuchet MS, Arial",
-      fontSize: "24px",
+      fontSize: `${buttonSize}px`,
       fontStyle: "bold",
       color: "#ffffff",
       backgroundColor: "#8c5fbf",
