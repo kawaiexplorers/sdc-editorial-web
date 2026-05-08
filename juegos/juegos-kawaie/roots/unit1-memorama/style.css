@@ -1,0 +1,151 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 224, 236, 0.95), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(207, 245, 255, 0.95), transparent 35%),
+    linear-gradient(135deg, #fff8e7, #f7f1ff);
+  color: #3d2f4f;
+}
+
+.page {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 32px);
+}
+
+.game-shell {
+  width: min(1100px, 100%);
+  background: rgba(255, 255, 255, 0.82);
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(95, 73, 124, 0.18);
+  padding: clamp(14px, 3vw, 28px);
+  backdrop-filter: blur(8px);
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  font-size: clamp(0.78rem, 2.2vw, 0.95rem);
+  color: #8c5fbf;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 5vw, 3rem);
+  line-height: 1;
+  color: #e94f97;
+  text-shadow: 0 3px 0 #fff;
+}
+
+.game-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.game-info span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 105px;
+  padding: 10px 14px;
+  background: #ffffff;
+  color: #544069;
+  font-weight: 800;
+  border: 2px solid #f4c4dc;
+  border-radius: 999px;
+  box-shadow: 0 5px 12px rgba(140, 95, 191, 0.12);
+}
+
+#game {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 360px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 4px solid #fff;
+  background: #f8f6ff;
+  box-shadow: inset 0 0 0 2px rgba(255, 194, 221, 0.55);
+}
+
+#game canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.game-note {
+  text-align: center;
+  margin-top: 14px;
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+  color: #6b5a7a;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .game-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .game-info {
+    justify-content: flex-start;
+  }
+
+  #game {
+    aspect-ratio: 4 / 3;
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    align-items: flex-start;
+    padding: 10px;
+  }
+
+  .game-shell {
+    border-radius: 20px;
+    padding: 12px;
+  }
+
+  .game-info span {
+    min-width: auto;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+
+  #game {
+    aspect-ratio: 3 / 4;
+    min-height: 520px;
+    border-radius: 18px;
+  }
+
+  .game-note {
+    font-size: 0.9rem;
+  }
+}
